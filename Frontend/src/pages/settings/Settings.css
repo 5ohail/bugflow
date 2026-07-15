@@ -1,0 +1,185 @@
+/* 1. RESET & CORE CONTAINMENT */
+.settings-view, 
+.settings-view *, 
+.settings-view *::before, 
+.settings-view *::after {
+  box-sizing: border-box; /* Ensures padding doesn't increase width */
+}
+
+:root {
+  --primary: #2563eb;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+}
+
+.settings-view {
+  width: 100vw; /* Never use 100vw for main containers */
+  
+  margin: 0 auto;
+  padding: 1rem;
+  background-color: var(--bg);
+}
+
+@media (min-width: 768px) {
+  .settings-view { 
+    padding: 2rem; 
+    height: calc(100vh - 64px);
+    overflow-y: hidden;
+    width: 100%;
+  }
+}
+
+/* 2. HEADER */
+.settings-header { margin-bottom: 2rem; }
+.settings-header h1 { 
+  font-size: 1.75rem; 
+  font-weight: 800; 
+  margin-bottom: 0.5rem; 
+  letter-spacing: -0.02em;
+}
+
+/* 3. SETTINGS CARD CONTAINER */
+.settings-container {
+  display: flex;
+  flex-direction: column; /* Stacked by default for mobile */
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden; /* Clips any child bleeding */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+@media (min-width: 768px) {
+  .settings-container { flex-direction: row; min-height: 550px; }
+}
+
+/* 4. NAVIGATION (Mobile Swipeable Tabs / Desktop Sidebar) */
+.settings-nav-wrapper {
+  background: #fcfdfe;
+  border-bottom: 1px solid var(--border);
+  width: 100%;
+}
+
+.settings-nav {
+  display: flex;
+  overflow-x: auto; /* Allows swiping tabs on mobile */
+  padding: 0.5rem;
+  gap: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.settings-nav::-webkit-scrollbar { display: none; }
+
+.settings-nav button {
+  white-space: nowrap;
+  padding: 0.6rem 1rem;
+  border: none;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.settings-nav button.active {
+  background: #eff6ff;
+  color: var(--primary);
+}
+
+@media (min-width: 768px) {
+  .settings-nav-wrapper {
+    width: 260px;
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+  }
+  .settings-nav {
+    flex-direction: column;
+    padding: 1.25rem;
+    overflow-x: visible;
+  }
+  .settings-nav button { text-align: left; width: 100%; }
+}
+
+/* 5. CONTENT AREA & FORM GRID */
+.settings-content {
+  flex: 1;
+  padding: 1.5rem;
+  width: 100%;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 column on mobile */
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  .full-width { grid-column: span 2; }
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+/* 6. TABLE RESPONSIVENESS */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto; /* Prevents the table from stretching the whole app */
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.permissions-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px; /* Forces scroll inside the container, not the whole page */
+}
+
+.permissions-table th {
+  background: #f8fafc;
+  padding: 1rem;
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.permissions-table td {
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* 7. SAVE BUTTON */
+.btn-save {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.85rem 2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%; /* Full width for thumbs on mobile */
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .btn-save { width: auto; }
+}

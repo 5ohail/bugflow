@@ -1,0 +1,402 @@
+/* --- 1. CORE CONTAINER & TYPOGRAPHY --- */
+.bugs-container {
+  padding: 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+  min-height: 100vh;
+}
+
+/* --- 2. HEADER SECTION --- */
+.bugs-header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2.5rem;
+  gap: 1.5rem;
+}
+
+.header-left-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.back-btn-premium {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 6px 0;
+  transition: color 0.2s;
+}
+
+.back-btn-premium:hover {
+  color: #2563eb;
+}
+
+.title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title-wrapper h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.025em;
+}
+
+.issue-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid #dbeafe;
+}
+
+/* --- 3. TOP ACTIONS (SEARCH/FILTER/NEW) --- */
+.header-right-side {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.filter-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.filter-icon {
+  position: absolute;
+  left: 12px;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.filter-dropdown select {
+  padding: 10px 16px 10px 38px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  font-weight: 600;
+  color: #1e293b;
+  background: white;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  transition: border-color 0.2s;
+}
+
+.filter-dropdown select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* --- PRIMARY BUTTON --- */
+.new-issue-btn {
+  background: #2563eb;
+  color: white;
+  border: 1px solid #1d4ed8;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.empty-state-table{
+  text-align: center;
+  margin: 1rem;
+  font-size: 1rem;
+  color: #646464;
+}
+.new-issue-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25);
+}
+
+.new-issue-btn:active {
+  transform: translateY(0);
+}
+
+/* --- 4. TABLE CARD & CONTENT --- */
+.table-card-premium {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.bugs-table-final {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bugs-table-final th {
+  background: #f8fafc;
+  padding: 16px 24px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.bugs-table-final td {
+  padding: 16px 24px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  color: #334155;
+}
+
+.cell-id code {
+  background: #f1f5f9;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  color: #475569;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+}
+
+.bug-title-text {
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 0.95rem;
+}
+
+/* --- 5. STATUS & PRIORITY PILLS --- */
+.prio-tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.prio-tag.critical { background: #fee2e2; color: #991b1b; }
+.prio-tag.high { background: #ffedd5; color: #9a3412; }
+.prio-tag.low { background: #dcfce7; color: #166534; }
+
+.status-pill {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+}
+
+.status-pill.resolved { background: #ecfdf5; color: #059669; }
+.status-pill.inprogress { background: #eff6ff; color: #2563eb; }
+.status-pill.open { background: #f8fafc; color: #64748b; border: 1px solid #e2e8f0; }
+
+/* --- 6. ACTION BUTTONS (SQUIRCLE) --- */
+.col-actions {
+  text-align: right !important;
+}
+
+
+
+.action-group {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.circle-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px; /* Modern Squircle */
+  border: 1px solid #e2e8f0;
+  background: white;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.circle-btn:hover {
+  background: #f8fafc;
+  color: #2563eb;
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+.circle-btn.delete:hover {
+  background: #fff1f2;
+  color: #e11d48;
+  border-color: #fecaca;
+}
+
+/* --- 7. RESPONSIVE DESIGN --- */
+@media (max-width: 900px) {
+  .bugs-header-main { 
+    flex-direction: column; 
+    align-items: flex-start; 
+    gap: 1rem;
+  }
+  
+  .header-right-side { 
+    width: 100%; 
+    justify-content: space-between; 
+    flex-wrap: wrap;
+  }
+
+  .bugs-table-final thead { display: none; }
+  
+  .bugs-table-final tr { 
+    display: block; 
+    padding: 1.25rem; 
+    border-bottom: 8px solid #f1f5f9;
+  }
+  
+  .bugs-table-final td { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 10px 0;
+    border: none;
+  }
+  
+  .cell-summary { 
+    display: block !important; 
+    border-bottom: 1px solid #f1f5f9 !important; 
+    padding-bottom: 15px !important; 
+    margin-bottom: 10px; 
+  }
+
+  .cell-summary .bug-title-text { font-size: 1.1rem; }
+
+  /* Add Labels back via Data Attributes */
+  .cell-prio::before, .cell-status::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #94a3b8;
+  }
+  
+  .action-group {
+    justify-content: center;
+    width: 100%;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+  }
+}
+
+
+/* --- MODAL STYLES --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5); /* Slate-900 with transparency */
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  border-radius: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  color: #0f172a;
+}
+
+.modal-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.form-group input, 
+.form-group select {
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+}
+
+.modal-footer {
+  padding: 1rem 1.5rem;
+  background: #f8fafc;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

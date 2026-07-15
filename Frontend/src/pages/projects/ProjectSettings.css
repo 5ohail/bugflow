@@ -1,0 +1,429 @@
+/* --- SETTINGS CANVAS & HEADER --- */
+.settings-canvas {
+  padding: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.settings-header-premium {
+  margin-bottom: 2.5rem;
+}
+
+/* Breadcrumb Navigation */
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 0.85rem;
+  cursor: pointer;
+  width: fit-content;
+  transition: color 0.2s;
+  margin-bottom: 1rem;
+}
+
+.breadcrumb-nav:hover {
+  color: #2563eb;
+}
+
+.separator {
+  color: #cbd5e1;
+}
+
+.current-project {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.title-wrapper h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* --- GRID LAYOUT --- */
+.settings-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .settings-grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- CARD STYLING --- */
+.settings-card-premium {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1.5rem;
+}
+
+.card-header-inner h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.5rem 0;
+}
+
+.card-header-inner p {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0 0 1.5rem 0;
+}
+
+/* --- FORM ELEMENTS --- */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-row-responsive {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-group-premium label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.025em;
+}
+
+.form-group-premium input,
+.form-group-premium select,
+.form-group-premium textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #ffffff;
+  transition: all 0.2s;
+}
+
+.form-group-premium input:focus,
+.form-group-premium select:focus,
+.form-group-premium textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+/* --- BUTTONS --- */
+
+/* Main Save Button */
+.btn-save-premium {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.75rem;
+  border-radius: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+}
+
+.btn-save-premium:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.btn-save-premium.success {
+  background: #10b981;
+  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+}
+
+/* Team Add Button (Ghost) */
+.btn-ghost-full {
+  width: 100%;
+  background: #f8fafc;
+  border: 2px dashed #e2e8f0;
+  padding: 0.75rem;
+  border-radius: 12px;
+  color: #64748b;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-ghost-full:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+/* Remove Member Button (Text) */
+.btn-text-remove {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.btn-text-remove:hover {
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+/* Danger Button */
+.btn-danger-premium {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 0.75rem;
+  border-radius: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-danger-premium:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+/* --- TEAM SECTION --- */
+.team-scroll-area {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+}
+
+.member-pill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.member-pill-row:last-child {
+  border-bottom: none;
+}
+
+.member-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-small {
+  width: 32px;
+  height: 32px;
+  background: #e2e8f0;
+  color: #475569;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.member-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* --- DANGER ZONE --- */
+.danger-zone-card {
+  border: 1px solid #fecaca;
+}
+
+.danger-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #dc2626;
+  margin-bottom: 0.75rem;
+}
+
+.danger-header h3 {
+  margin: 0;
+  color: #dc2626;
+}
+
+.danger-zone-card p {
+  font-size: 0.85rem;
+  color: #7f1d1d;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+/* --- ANIMATIONS --- */
+.spinner-small {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- INLINE ADD MEMBER FORM --- */
+.add-member-inline-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.add-member-inline-form input {
+  flex: 1;
+  padding: 6px 12px;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.inline-form-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-icon-confirm, .btn-icon-cancel {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-icon-confirm {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-icon-confirm:hover {
+  background: #1d4ed8;
+}
+
+.btn-icon-cancel {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.btn-icon-cancel:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Ensure the scroll area handles the form smoothly */
+.team-scroll-area {
+  margin-bottom: 1rem;
+}
+
+
+/* --- RESPONSIVE GRID ADJUSTMENTS --- */
+
+/* Tablet and Smaller Desktop (under 1024px) */
+@media (max-width: 1024px) {
+  .settings-grid-layout {
+    grid-template-columns: 1fr; /* Stack columns vertically */
+    gap: 1.5rem;
+  }
+
+  .settings-side-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Keep Team and Danger side-by-side on tablets */
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile Devices (under 640px) */
+@media (max-width: 640px) {
+  .settings-canvas {
+    padding: 1.25rem;
+  }
+
+  .settings-header-premium h1 {
+    font-size: 1.5rem; /* Smaller title for mobile */
+  }
+
+  /* Force everything into a single column */
+  .settings-side-col {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row-responsive {
+    grid-template-columns: 1fr; /* Stack Lead and Status inputs */
+  }
+
+  .card-footer-premium {
+    flex-direction: column;
+  }
+
+  .btn-save-premium {
+    width: 100%; /* Full width save button */
+    justify-content: center;
+  }
+
+  /* Adjust inline add member form for narrow screens */
+  .add-member-inline-form {
+    flex-wrap: wrap;
+  }
+
+  .add-member-inline-form input {
+    flex: 1 1 100%; /* Input takes full width on its own row if needed */
+    margin-bottom: 8px;
+  }
+
+  .inline-form-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

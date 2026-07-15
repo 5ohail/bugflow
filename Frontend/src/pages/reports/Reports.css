@@ -1,0 +1,286 @@
+/* --- REPORTS BASE CANVAS --- */
+.reports-canvas {
+  padding: 2.5rem;
+  background-color: #f8fafc;
+  height: calc(100vh - 64px);
+  max-width: 1600px;
+  margin: 0 auto;
+  overflow-y: scroll;
+}
+
+/* --- EXECUTIVE HEADER --- */
+.executive-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3rem;
+}
+
+.platform-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: #3b82f6;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.executive-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+.header-actions {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+/* --- TIME SWITCHER PILL --- */
+.time-pill {
+  background: #e2e8f0;
+  padding: 4px;
+  border-radius: 14px;
+  display: flex;
+}
+
+.time-pill button {
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  background: transparent;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.time-pill button.active {
+  background: white;
+  color: #0f172a;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* --- METRIC KPI CARDS --- */
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.metric-pro {
+  background: white;
+  padding: 1.75rem;
+  border-radius: 24px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  gap: 1.25rem;
+  transition: transform 0.3s ease;
+}
+
+.metric-pro:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+}
+
+.metric-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emerald .metric-icon { background: #ecfdf5; color: #10b981; }
+.blue .metric-icon { background: #eff6ff; color: #3b82f6; }
+.slate .metric-icon { background: #f8fafc; color: #64748b; }
+
+.metric-content .label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.metric-content h2 {
+  font-size: 2rem;
+  margin: 4px 0;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.trend-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.emerald .trend-tag { color: #10b981; }
+
+/* --- VISUALIZATION ROW (Charts side-by-side) --- */
+.visual-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* Area Chart larger than Pie Chart */
+  gap: 1.5rem;
+}
+
+.main-chart-card, .pie-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 28px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.card-top h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+/* --- LEGEND STYLING --- */
+.legend-pills {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.color-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.pie-legend {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+.legend-item .name {
+  flex: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.legend-item .val {
+  font-weight: 800;
+  color: #0f172a;
+  font-size: 0.85rem;
+}
+
+/* --- TOOLTIP DESIGN --- */
+.designer-tooltip {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.tip-header {
+  font-weight: 800;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+
+.tip-row {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.tip-row.resolved { color: #3b82f6; }
+.tip-row.backlog { color: #94a3b8; }
+
+/* --- RESPONSIVE BREAKPOINTS --- */
+
+@media (max-width: 1200px) {
+  .visual-row {
+    grid-template-columns: 1fr; /* Stack charts on medium screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .reports-canvas {
+    padding: 1.25rem;
+  }
+
+  .executive-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .summary-strip {
+    grid-template-columns: 1fr; /* Stack KPIs */
+  }
+
+  .executive-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .hide-mobile {
+    display: none;
+  }
+
+  .main-chart-card, .pie-card {
+    padding: 1.25rem;
+  }
+}
+
+@media print {
+  .header-actions, .time-pill {
+    display: none;
+  }
+  .reports-canvas {
+    background: white;
+    padding: 0;
+  }
+}
